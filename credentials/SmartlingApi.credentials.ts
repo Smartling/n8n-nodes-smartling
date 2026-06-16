@@ -5,6 +5,7 @@ import type {
     IHttpRequestOptions,
     IHttpRequestHelper,
     IDataObject,
+    ICredentialTestRequest,
 } from "n8n-workflow";
 
 const API_URL = "https://api.smartling.com";
@@ -74,9 +75,9 @@ export class SmartlingApi implements ICredentialType {
         return requestOptions;
     };
 
-    test = {
+    test: ICredentialTestRequest = {
         request: {
-            method: "GET" as const,
+            method: "GET",
             url: `${API_URL}/accounts-api/v2/accounts?limit=1`,
         },
     };
