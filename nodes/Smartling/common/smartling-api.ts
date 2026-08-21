@@ -1,4 +1,5 @@
-import type { IHttpRequestOptions, IAllExecuteFunctions } from "n8n-workflow";
+import type { IHttpRequestOptions, IAllExecuteFunctions, JsonObject } from "n8n-workflow";
+import { NodeApiError } from "n8n-workflow";
 import { API_URL } from "./constants";
 
 export interface SmartlingRequestOptions {
@@ -85,7 +86,7 @@ export async function smartlingRequest(
         const msg = detail
             ? `Smartling API error on ${options.method} ${options.path}: ${detail}`
             : `Smartling API error on ${options.method} ${options.path}: ${error.message}`;
-        throw new Error(msg);
+        throw new NodeApiError(context.getNode(), error as JsonObject, { message: msg });
     }
 }
 

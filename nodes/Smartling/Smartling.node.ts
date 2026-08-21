@@ -4,8 +4,9 @@ import type {
     INodeExecutionData,
     INodeType,
     INodeTypeDescription,
+    JsonObject,
 } from "n8n-workflow";
-import { NodeConnectionTypes, NodeOperationError } from "n8n-workflow";
+import { NodeApiError, NodeOperationError } from "n8n-workflow";
 
 import { textMtDescription } from "./actions/text-mt/description";
 import { executeTextMt } from "./actions/text-mt/execute";
@@ -24,14 +25,14 @@ export class Smartling implements INodeType {
     description: INodeTypeDescription = {
         displayName: "Smartling",
         name: "smartling",
-        icon: "file:smartling.svg",
+        icon: { light: "file:smartling.svg", dark: "file:smartling.svg" },
         group: ["input"],
         version: 1,
         subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
         description: "Interact with Smartling translation management",
         defaults: { name: "Smartling" },
-        inputs: [NodeConnectionTypes.Main],
-        outputs: [NodeConnectionTypes.Main],
+        inputs: ["main"],
+        outputs: ["main"],
         usableAsTool: true,
         credentials: [
             {
@@ -306,7 +307,7 @@ export class Smartling implements INodeType {
                     });
                 } else {
                     if (error instanceof NodeOperationError) {
-                        throw error;
+                        throw new NodeApiError(this.getNode(), error as unknown as JsonObject);
                     }
                     const errMsg = (error as any).description
                         ?? (error as any).cause?.message

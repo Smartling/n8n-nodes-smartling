@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-smartling",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "description": "n8n community node for Smartling translation management",
   "license": "MIT",
   "keywords": [
@@ -14,6 +14,7 @@
     "type": "git",
     "url": "https://github.com/Smartling/n8n-nodes-smartling"
   },
+  "homepage": "https://github.com/Smartling/n8n-nodes-smartling#readme",
   "main": "dist/nodes/Smartling/Smartling.node.js",
   "scripts": {
     "build": "npm run clean && tsc && npm run copy-assets",
@@ -39,13 +40,15 @@
       "dist/nodes/Smartling/SmartlingTrigger.node.js"
     ]
   },
-  "dependencies": {},
   "peerDependencies": {
     "n8n-workflow": "*"
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^2.0.0",
     "jest": "^30.0.0",
     "n8n-workflow": "*",
     "ts-jest": "^29.4.0",

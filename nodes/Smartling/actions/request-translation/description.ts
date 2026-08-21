@@ -112,7 +112,6 @@ export const requestTranslationDescription: INodeProperties[] = [
         name: "dailyJobNamePrefix",
         type: "string",
         default: "",
-        required: false,
         description: "Custom name prefix for the daily job (max 75 characters)",
         typeOptions: {
             maxLength: 75
@@ -130,7 +129,6 @@ export const requestTranslationDescription: INodeProperties[] = [
         name: "jobReferenceNumber",
         type: "string",
         default: "",
-        required: false,
         description: "Reference number for the job (max 100 characters)",
         typeOptions: {
             maxLength: 100
@@ -144,7 +142,7 @@ export const requestTranslationDescription: INodeProperties[] = [
         }
     },
     {
-        displayName: "Target Locales",
+        displayName: "Target Locale Names or IDs",
         name: "targetLocales",
         type: "multiOptions",
         typeOptions: {
@@ -153,7 +151,7 @@ export const requestTranslationDescription: INodeProperties[] = [
         },
         default: [],
         required: true,
-        description: "The target locales for translation",
+        description: "The target locales for translation. Choose from the list, or specify IDs using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["translation"],
@@ -166,7 +164,6 @@ export const requestTranslationDescription: INodeProperties[] = [
         name: "translationJobAuthorize",
         type: "boolean",
         default: false,
-        required: false,
         description: "Whether to authorize the job for translation after uploading the file",
         displayOptions: {
             show: {
@@ -176,7 +173,7 @@ export const requestTranslationDescription: INodeProperties[] = [
         }
     },
     {
-        displayName: "Target Language Workflow",
+        displayName: "Target Language Workflow Name or ID",
         name: "targetLanguageWorkflow",
         type: "options",
         typeOptions: {
@@ -184,8 +181,7 @@ export const requestTranslationDescription: INodeProperties[] = [
             loadOptionsDependsOn: ["projectUid"]
         },
         default: "",
-        required: false,
-        description: "The workflow to use for translation (leave blank to use project default)",
+        description: "The workflow to use for translation (leave blank to use project default). Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["translation"],
@@ -234,7 +230,6 @@ export const requestTranslationDescription: INodeProperties[] = [
             ...fileTypeOptions
         ],
         default: "",
-        required: false,
         description: "The file type (leave blank for auto-detection)",
         displayOptions: {
             show: {

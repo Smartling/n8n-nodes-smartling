@@ -50,7 +50,6 @@ export const fileMtDescription: INodeProperties[] = [
         type: "options",
         options: fileTypeOptions,
         default: "",
-        required: false,
         description: "The type of the file. Leave as Auto-Detect to determine automatically.",
         displayOptions: {
             show: {
@@ -60,15 +59,14 @@ export const fileMtDescription: INodeProperties[] = [
         }
     },
     {
-        displayName: "Source Locale",
+        displayName: "Source Locale Name or ID",
         name: "sourceLocale",
         type: "options",
         typeOptions: {
             loadOptionsMethod: "getMtSourceLocales"
         },
         default: "",
-        required: false,
-        description: "The language code of the source file (e.g., \"en\" for English). Leave blank for auto-detection.",
+        description: "The language code of the source file (e.g., \"en\" for English). Leave blank for auto-detection. Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["machineTranslation"],
@@ -77,7 +75,7 @@ export const fileMtDescription: INodeProperties[] = [
         }
     },
     {
-        displayName: "Target Locales",
+        displayName: "Target Locale Names or IDs",
         name: "targetLocales",
         type: "multiOptions",
         typeOptions: {
@@ -85,7 +83,7 @@ export const fileMtDescription: INodeProperties[] = [
         },
         default: [],
         required: true,
-        description: "The language codes to which the file will be translated (e.g., \"es\" for Spanish)",
+        description: "The language codes to which the file will be translated (e.g., \"es\" for Spanish). Choose from the list, or specify IDs using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["machineTranslation"],

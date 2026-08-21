@@ -6,9 +6,7 @@ import type {
     IWebhookResponseData,
     ILoadOptionsFunctions,
     INodePropertyOptions,
-    INodeListSearchResult,
 } from "n8n-workflow";
-import { NodeConnectionTypes } from "n8n-workflow";
 import { EventTypes } from "./common/webhooks/event-types";
 import { webhookCheckExists, webhookCreate, webhookDelete } from "./trigger/webhook-lifecycle";
 import { handleWebhook } from "./trigger/webhook-handler";
@@ -19,14 +17,14 @@ export class SmartlingTrigger implements INodeType {
     description: INodeTypeDescription = {
         displayName: "Smartling Trigger",
         name: "smartlingTrigger",
-        icon: "file:smartling.svg",
+        icon: { light: "file:smartling.svg", dark: "file:smartling.svg" },
         group: ["trigger"],
         version: 1,
         subtitle: '={{$parameter["event"]}}',
         description: "Triggers workflow on Smartling events",
         defaults: { name: "Smartling Trigger" },
         inputs: [],
-        outputs: [NodeConnectionTypes.Main],
+        outputs: ["main"],
         credentials: [{ name: "smartlingApi", required: true }],
         webhooks: [
             {
@@ -42,39 +40,39 @@ export class SmartlingTrigger implements INodeType {
                 name: "event",
                 type: "options",
                 required: true,
-                default: EventTypes.FILE_PUBLISHED,
+                default: "file.published",
                 options: [
                     // File events
-                    { name: "File Published", value: EventTypes.FILE_PUBLISHED, description: "Triggers when every eligible string in the file has reached the \"Published\" step." },
+                    { name: "File Published", value: EventTypes.FILE_PUBLISHED, description: "Triggers when every eligible string in the file has reached the \"Published\" step" },
                     // Source Issue events
-                    { name: "Source Issue Created", value: EventTypes.SOURCE_ISSUE_CREATED, description: "Triggers when a source issue is created." },
-                    { name: "Source Issue Updated", value: EventTypes.SOURCE_ISSUE_UPDATED, description: "Triggers when a source issue is updated." },
-                    { name: "Source Issue Deleted", value: EventTypes.SOURCE_ISSUE_DELETED, description: "Triggers when a source issue is deleted." },
-                    { name: "Source Issue Comment Created", value: EventTypes.SOURCE_ISSUE_COMMENT_CREATED, description: "Triggers when a comment is created on a source issue." },
-                    { name: "Source Issue Comment Updated", value: EventTypes.SOURCE_ISSUE_COMMENT_UPDATED, description: "Triggers when a comment is updated on a source issue." },
-                    { name: "Source Issue Comment Deleted", value: EventTypes.SOURCE_ISSUE_COMMENT_DELETED, description: "Triggers when a comment is deleted on a source issue." },
+                    { name: "Source Issue Created", value: EventTypes.SOURCE_ISSUE_CREATED, description: "Triggers when a source issue is created" },
+                    { name: "Source Issue Updated", value: EventTypes.SOURCE_ISSUE_UPDATED, description: "Triggers when a source issue is updated" },
+                    { name: "Source Issue Deleted", value: EventTypes.SOURCE_ISSUE_DELETED, description: "Triggers when a source issue is deleted" },
+                    { name: "Source Issue Comment Created", value: EventTypes.SOURCE_ISSUE_COMMENT_CREATED, description: "Triggers when a comment is created on a source issue" },
+                    { name: "Source Issue Comment Updated", value: EventTypes.SOURCE_ISSUE_COMMENT_UPDATED, description: "Triggers when a comment is updated on a source issue" },
+                    { name: "Source Issue Comment Deleted", value: EventTypes.SOURCE_ISSUE_COMMENT_DELETED, description: "Triggers when a comment is deleted on a source issue" },
                     // Translation Issue events
-                    { name: "Translation Issue Created", value: EventTypes.TRANSLATION_ISSUE_CREATED, description: "Triggers when a translation issue is created." },
-                    { name: "Translation Issue Updated", value: EventTypes.TRANSLATION_ISSUE_UPDATED, description: "Triggers when a translation issue is updated." },
-                    { name: "Translation Issue Deleted", value: EventTypes.TRANSLATION_ISSUE_DELETED, description: "Triggers when a translation issue is deleted." },
-                    { name: "Translation Issue Comment Created", value: EventTypes.TRANSLATION_ISSUE_COMMENT_CREATED, description: "Triggers when a comment is created on a translation issue." },
-                    { name: "Translation Issue Comment Updated", value: EventTypes.TRANSLATION_ISSUE_COMMENT_UPDATED, description: "Triggers when a comment is updated on a translation issue." },
-                    { name: "Translation Issue Comment Deleted", value: EventTypes.TRANSLATION_ISSUE_COMMENT_DELETED, description: "Triggers when a comment is deleted on a translation issue." },
+                    { name: "Translation Issue Created", value: EventTypes.TRANSLATION_ISSUE_CREATED, description: "Triggers when a translation issue is created" },
+                    { name: "Translation Issue Updated", value: EventTypes.TRANSLATION_ISSUE_UPDATED, description: "Triggers when a translation issue is updated" },
+                    { name: "Translation Issue Deleted", value: EventTypes.TRANSLATION_ISSUE_DELETED, description: "Triggers when a translation issue is deleted" },
+                    { name: "Translation Issue Comment Created", value: EventTypes.TRANSLATION_ISSUE_COMMENT_CREATED, description: "Triggers when a comment is created on a translation issue" },
+                    { name: "Translation Issue Comment Updated", value: EventTypes.TRANSLATION_ISSUE_COMMENT_UPDATED, description: "Triggers when a comment is updated on a translation issue" },
+                    { name: "Translation Issue Comment Deleted", value: EventTypes.TRANSLATION_ISSUE_COMMENT_DELETED, description: "Triggers when a comment is deleted on a translation issue" },
                     // Translation Job events
-                    { name: "Translation Job Created", value: EventTypes.TRANSLATION_JOB_CREATED, description: "Triggers when a translation job is created." },
-                    { name: "Translation Job Updated", value: EventTypes.TRANSLATION_JOB_UPDATED, description: "Triggers when a translation job is updated." },
-                    { name: "Translation Job Completed", value: EventTypes.TRANSLATION_JOB_COMPLETED, description: "Triggers when a translation job is completed." },
-                    { name: "Translation Job Canceled", value: EventTypes.TRANSLATION_JOB_CANCELED, description: "Triggers when a translation job is canceled." },
+                    { name: "Translation Job Created", value: EventTypes.TRANSLATION_JOB_CREATED, description: "Triggers when a translation job is created" },
+                    { name: "Translation Job Updated", value: EventTypes.TRANSLATION_JOB_UPDATED, description: "Triggers when a translation job is updated" },
+                    { name: "Translation Job Completed", value: EventTypes.TRANSLATION_JOB_COMPLETED, description: "Triggers when a translation job is completed" },
+                    { name: "Translation Job Canceled", value: EventTypes.TRANSLATION_JOB_CANCELED, description: "Triggers when a translation job is canceled" },
                     // Integrations Platform events
-                    { name: "Asset Exported", value: EventTypes.INTEGRATIONS_PLATFORM_ASSET_EXPORTED, description: "Triggers when an asset is exported from the integrations platform." },
+                    { name: "Asset Exported", value: EventTypes.INTEGRATIONS_PLATFORM_ASSET_EXPORTED, description: "Triggers when an asset is exported from the integrations platform" },
                 ],
             },
             {
-                displayName: "Smartling Projects",
+                displayName: "Smartling Project Names or IDs",
                 name: "projectUids",
                 type: "multiOptions",
                 default: [],
-                description: "Select the project(s) to listen to webhooks from.",
+                description: "Select the project(s) to listen to webhooks from. Choose from the list, or specify IDs using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
                 typeOptions: {
                     loadOptionsMethod: "getProjectsForFilter",
                 },

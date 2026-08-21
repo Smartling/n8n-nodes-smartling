@@ -2,15 +2,14 @@ import type { INodeProperties } from "n8n-workflow";
 
 export const textMtDescription: INodeProperties[] = [
     {
-        displayName: "Source Locale",
+        displayName: "Source Locale Name or ID",
         name: "sourceLocale",
         type: "options",
         typeOptions: {
             loadOptionsMethod: "getMtSourceLocales"
         },
         default: "",
-        required: false,
-        description: "The language code of the text to be translated (e.g., \"en\" for English). Select \"Auto-Detect\" to detect the source language automatically.",
+        description: "The language code of the text to be translated (e.g., \"en\" for English). Select \"Auto-Detect\" to detect the source language automatically. Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["machineTranslation"],
@@ -19,7 +18,7 @@ export const textMtDescription: INodeProperties[] = [
         }
     },
     {
-        displayName: "Target Locale",
+        displayName: "Target Locale Name or ID",
         name: "targetLocale",
         type: "options",
         typeOptions: {
@@ -27,7 +26,7 @@ export const textMtDescription: INodeProperties[] = [
         },
         default: "",
         required: true,
-        description: "The language code to which the text will be translated (e.g., \"es\" for Spanish)",
+        description: "The language code to which the text will be translated (e.g., \"es\" for Spanish). Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["machineTranslation"],

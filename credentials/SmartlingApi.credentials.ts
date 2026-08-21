@@ -39,7 +39,7 @@ export class SmartlingApi implements ICredentialType {
             displayName: "Access Token",
             name: "accessToken",
             type: "hidden",
-            typeOptions: { expirable: true },
+            typeOptions: { password: true, expirable: true },
             default: "",
         },
     ];

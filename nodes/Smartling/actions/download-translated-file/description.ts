@@ -47,7 +47,7 @@ export const downloadTranslatedFileDescription: INodeProperties[] = [
         type: "string",
         default: "",
         required: true,
-        description: "The URI of the file to download (e.g., \"files/test-file.json\")",
+        description: "The URI of the file to download (e.g., \"files/test-file.JSON\")",
         displayOptions: {
             show: {
                 resource: ["file"],
@@ -56,7 +56,7 @@ export const downloadTranslatedFileDescription: INodeProperties[] = [
         }
     },
     {
-        displayName: "Target Locale",
+        displayName: "Target Locale Name or ID",
         name: "targetLocale",
         type: "options",
         typeOptions: {
@@ -65,7 +65,7 @@ export const downloadTranslatedFileDescription: INodeProperties[] = [
         },
         default: "",
         required: true,
-        description: "The language code for the downloaded translation (e.g., \"es\" for Spanish)",
+        description: "The language code for the downloaded translation (e.g., \"es\" for Spanish). Choose from the list, or specify an ID using an <a href=\"https://docs.n8n.io/code/expressions/\">expression</a>.",
         displayOptions: {
             show: {
                 resource: ["file"],
@@ -88,7 +88,6 @@ export const downloadTranslatedFileDescription: INodeProperties[] = [
             },
         ],
         default: "published",
-        required: false,
         description: "Determines which translations to include in the download",
         displayOptions: {
             show: {
@@ -102,7 +101,6 @@ export const downloadTranslatedFileDescription: INodeProperties[] = [
         name: "includeOriginalStrings",
         type: "boolean",
         default: false,
-        required: false,
         description: "Whether to return the original string when no translation exists",
         displayOptions: {
             show: {
