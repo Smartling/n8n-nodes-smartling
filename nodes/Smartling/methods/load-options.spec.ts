@@ -42,9 +42,11 @@ const mockLocalesResponse = {
     ],
 };
 
+const locale = (name: string, value: string) => ({ name, value });
+
 const expectedMtLocales = [
-    { name: "English (United States) (en-US)", value: "en-US" },
-    { name: "French (France) (fr-FR)", value: "fr-FR" },
+    locale("English (United States) (en-US)", "en-US"),
+    locale("French (France) (fr-FR)", "fr-FR"),
 ];
 
 describe("getMtSourceLocales", () => {
@@ -103,8 +105,8 @@ describe("getProjectLocales", () => {
         const result = await bindThis(getProjectLocales)();
 
         expect(result).toEqual([
-            { name: "German (Germany) (de-DE)", value: "de-DE" },
-            { name: "Japanese (ja-JP)", value: "ja-JP" },
+            locale("German (Germany) (de-DE)", "de-DE"),
+            locale("Japanese (ja-JP)", "ja-JP"),
         ]);
         expect(mockSmartlingRequest).toHaveBeenCalledWith(
             expect.anything(),

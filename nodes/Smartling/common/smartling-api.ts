@@ -1,4 +1,4 @@
-import type { IHttpRequestOptions, IAllExecuteFunctions, JsonObject } from "n8n-workflow";
+import type { IHttpRequestOptions, JsonObject } from "n8n-workflow";
 import { NodeApiError } from "n8n-workflow";
 import { API_URL } from "./constants";
 

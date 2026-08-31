@@ -7,6 +7,7 @@ import type {
     ILoadOptionsFunctions,
     INodePropertyOptions,
 } from "n8n-workflow";
+import { NodeConnectionTypes } from "n8n-workflow";
 import { EventTypes } from "./common/webhooks/event-types";
 import { webhookCheckExists, webhookCreate, webhookDelete } from "./trigger/webhook-lifecycle";
 import { handleWebhook } from "./trigger/webhook-handler";
@@ -17,14 +18,14 @@ export class SmartlingTrigger implements INodeType {
     description: INodeTypeDescription = {
         displayName: "Smartling Trigger",
         name: "smartlingTrigger",
-        icon: { light: "file:smartling.svg", dark: "file:smartling.svg" },
+        icon: { light: "file:smartling.svg", dark: "file:smartling.dark.svg" },
         group: ["trigger"],
         version: 1,
         subtitle: '={{$parameter["event"]}}',
         description: "Triggers workflow on Smartling events",
         defaults: { name: "Smartling Trigger" },
         inputs: [],
-        outputs: ["main"],
+        outputs: [NodeConnectionTypes.Main],
         credentials: [{ name: "smartlingApi", required: true }],
         webhooks: [
             {

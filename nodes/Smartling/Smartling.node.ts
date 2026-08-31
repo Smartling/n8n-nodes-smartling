@@ -6,7 +6,7 @@ import type {
     INodeTypeDescription,
     JsonObject,
 } from "n8n-workflow";
-import { NodeApiError, NodeOperationError } from "n8n-workflow";
+import { NodeApiError, NodeConnectionTypes, NodeOperationError } from "n8n-workflow";
 
 import { textMtDescription } from "./actions/text-mt/description";
 import { executeTextMt } from "./actions/text-mt/execute";
@@ -25,14 +25,14 @@ export class Smartling implements INodeType {
     description: INodeTypeDescription = {
         displayName: "Smartling",
         name: "smartling",
-        icon: { light: "file:smartling.svg", dark: "file:smartling.svg" },
+        icon: { light: "file:smartling.svg", dark: "file:smartling.dark.svg" },
         group: ["input"],
         version: 1,
         subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
         description: "Interact with Smartling translation management",
         defaults: { name: "Smartling" },
-        inputs: ["main"],
-        outputs: ["main"],
+        inputs: [NodeConnectionTypes.Main],
+        outputs: [NodeConnectionTypes.Main],
         usableAsTool: true,
         credentials: [
             {
